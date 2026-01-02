@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Homework 26 Tests</title>
+    <style>
+      body {
+        font-family: "Georgia", "Times New Roman", serif;
+        margin: 24px;
+        line-height: 1.5;
+      }
+      .pass {
+        color: #1a7f37;
+      }
+      .fail {
+        color: #b42318;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 2px 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Homework 26 Tests</h1>
+    <div id="results"></div>
+
+    <script type="module">
+      import {
+        handleButtonClick,
+        trackMousePosition,
+        setupEventDelegation,
+      } from "./index.js"
+
+      const results = document.getElementById("results")
+      const logs = []
+      const originalLog = console.log
+
+      console.log = (...args) => {
+        logs.push(args.join(" "))
+        originalLog(...args)
+      }
+
+      function report(name, ok) {
+        const line = document.createElement("div")
+        line.className = ok ? "pass" : "fail"
+        line.textContent = `${ok ? "PASS" : "FAIL"}: ${name}`
+        results.appendChild(line)
+      }
+
+      function containsLog(text) {
+        return logs.some((entry) => entry.includes(text))
+      }
+
+      // Test #1: button click logging
+      const button = document.createElement("button")
+      button.id = "myButton"
+      document.body.appendChild(button)
+      handleButtonClick("myButton", "Button clicked!")
+      button.click()
+      report("handleButtonClick logs on click", containsLog("Button clicked!"))
+
+      // Test #2: mouse move tracking
+      trackMousePosition()
+      document.dispatchEvent(new MouseEvent("mousemove", { clientX: 10, clientY: 20 }))
+      report(
+        "trackMousePosition logs coordinates",
+        containsLog("Mouse X: 10, Mouse Y: 20")
+      )
+
+      // Test #3: event delegation on list items
+      const list = document.createElement("ul")
+      list.id = "testList"
+      const item = document.createElement("li")
+      item.textContent = "Item A"
+      list.appendChild(item)
+      document.body.appendChild(list)
+      setupEventDelegation("#testList")
+      item.click()
+      report("setupEventDelegation logs item text", containsLog("Item clicked: Item A"))
+
+      console.log = originalLog
+    </script>
+  </body>
+</html>

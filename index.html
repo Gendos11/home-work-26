@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Homework 26 Demo</title>
+    <style>
+      body {
+        font-family: "Georgia", "Times New Roman", serif;
+        margin: 24px;
+        line-height: 1.5;
+      }
+      button {
+        padding: 8px 12px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      ul {
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Homework 26 Demo</h1>
+    <p>Open the console to see logs.</p>
+
+    <button id="myButton">Click me</button>
+
+    <ul id="testList">
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+    </ul>
+
+    <script type="module">
+      import {
+        handleButtonClick,
+        trackMousePosition,
+        setupEventDelegation,
+      } from "./index.js"
+
+      handleButtonClick("myButton", "Button clicked!")
+      trackMousePosition()
+      setupEventDelegation("#testList")
+    </script>
+  </body>
+</html>
